@@ -9,6 +9,7 @@
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif; background: #FCFBFA; color: #292524; }
     .nav-btn.active { color: #92400e; font-weight: 800; border-bottom: 2px solid #b45309; }
+    .mob-nav-btn.active { color: #92400e; font-weight: 800; border-bottom: 2px solid #b45309; }
     .badge-gold { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
   </style>
 </head>
@@ -38,26 +39,26 @@
         <button id="nav-services" onclick="navigateTo('services')" class="nav-btn py-2">3. 服務課程 (沙龍預約)</button>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-700 text-white hover:bg-amber-800 transition shadow">
+      <div class="flex items-center gap-2">
+        <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-700 text-white hover:bg-amber-800 transition shadow whitespace-nowrap">
           🛒 7-11 賣場
         </a>
-        <button id="adminToggleBtn" onclick="toggleAdmin()" title="系統管理" class="w-8 h-8 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center transition opacity-40 hover:opacity-100" aria-label="管理後台">
-          <span class="text-sm">⚙️</span>
-        </button>
+        <a href="https://joyenjoy.simplybook.asia/" target="_blank" class="px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl bg-stone-900 text-amber-200 hover:bg-stone-800 transition shadow whitespace-nowrap">
+          📅 線上預約
+        </a>
       </div>
     </div>
 
     <!-- 行動版底部快速選單 -->
-    <div class="md:hidden flex justify-around border-t border-stone-200 py-2.5 bg-white text-xs font-bold text-stone-600">
-      <button onclick="navigateTo('home')" id="mob-home" class="text-amber-800">形象首頁</button>
-      <button onclick="navigateTo('products')" id="mob-products">公司產品</button>
-      <button onclick="navigateTo('services')" id="mob-services">服務課程</button>
+    <div class="md:hidden flex justify-around border-t border-stone-200 pt-2.5 pb-1.5 bg-white text-xs font-bold text-stone-600">
+      <button onclick="navigateTo('home')" id="mob-home" class="mob-nav-btn pb-1 transition active">形象首頁</button>
+      <button onclick="navigateTo('products')" id="mob-products" class="mob-nav-btn pb-1 transition">公司產品</button>
+      <button onclick="navigateTo('services')" id="mob-services" class="mob-nav-btn pb-1 transition">服務課程</button>
     </div>
   </header>
 
-  <!-- 四大類別標籤快速篩選列 -->
-  <div class="bg-white/80 border-b border-stone-200 py-2.5 sticky top-20 z-30 backdrop-blur">
+  <!-- 四大類別標籤快速篩選列 (僅在公司產品與服務課程顯示) -->
+  <div id="categoryTagBarSection" class="hidden bg-white/80 border-b border-stone-200 py-2.5 sticky top-[116px] md:top-20 z-30 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 flex items-center justify-between gap-3 overflow-x-auto">
       <span class="text-xs font-bold text-stone-500 whitespace-nowrap">🏷️ 類別查詢：</span>
       <div id="categoryTagBar" class="flex gap-2 overflow-x-auto pb-0.5"></div>
@@ -66,28 +67,8 @@
 
   <!-- 1. 形象首頁 / 熱門活動 -->
   <main id="page-home" class="min-h-screen">
-    <!-- Hero 品牌形象 -->
-    <section class="py-16 sm:py-24 bg-gradient-to-b from-amber-50/80 via-stone-50 to-[#FCFBFA] text-center px-4 border-b border-stone-200/60">
-      <div class="max-w-4xl mx-auto">
-        <span class="inline-block px-4 py-1.5 bg-amber-100 text-amber-900 text-xs font-bold rounded-full mb-6 border border-amber-300">
-          🌿 蘊髮育膚・能量舒壓・天然植萃
-        </span>
-        <h2 class="text-4xl sm:text-6xl font-black text-stone-900 tracking-tight leading-tight mb-6">
-          給自己的幸福，<span class="text-amber-700">很簡單。</span>
-        </h2>
-        <p class="text-stone-600 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
-          美學是一場由內而外的身心對話。想享能量美學堅持「天然植萃、無藥性、環境友善」，結合專利黃金梳經絡調理，讓每一寸頭皮、肌膚與身心在溫馨專業的氛圍中獲得深層療癒。
-        </p>
-        <div class="flex flex-wrap justify-center gap-3">
-          <button onclick="navigateTo('products')" class="px-6 py-3 bg-stone-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-stone-800 transition">
-            探索 4 大產品系列 (23款) ➔
-          </button>
-          <button onclick="navigateTo('services')" class="px-6 py-3 bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-amber-800 transition">
-            預約 9 大沙龍深層課程 📅
-          </button>
-        </div>
-      </div>
-    </section>
+    <!-- Hero 品牌形象 (由 data.json homeConfig 動態渲染) -->
+    <section id="homeHeroSection" class="relative py-16 sm:py-24 bg-gradient-to-b from-amber-50/80 via-stone-50 to-[#FCFBFA] text-center px-4 border-b border-stone-200/60 overflow-hidden"></section>
 
     <!-- 熱門活動圖文專區 (保留彈性圖文空間) -->
     <section class="py-12 bg-white border-b border-stone-200">
@@ -102,34 +83,18 @@
       </div>
     </section>
 
-    <!-- 品牌三大核心理念 -->
+    <!-- 品牌三大核心理念 (由 data.json philosophyConfig 動態渲染) -->
     <section class="py-14 bg-[#FCFBFA]">
       <div class="max-w-7xl mx-auto px-4">
         <div class="text-center max-w-xl mx-auto mb-10">
-          <span class="text-xs font-bold text-amber-800 uppercase tracking-widest">Philosophy</span>
-          <h3 class="text-2xl font-black text-stone-900 mt-1">天然植萃・經絡調理・實體旗艦</h3>
+          <span id="philosophySubtitle" class="text-xs font-bold text-amber-800 uppercase tracking-widest">Philosophy</span>
+          <h3 id="philosophyHeading" class="text-2xl font-black text-stone-900 mt-1">天然植萃・經絡調理・實體旗艦</h3>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
-            <div class="text-2xl mb-3">🌿</div>
-            <h4 class="font-bold text-stone-900 text-base mb-2">天然植萃・無藥性堅持</h4>
-            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">嚴選草本植物萃取與專利微藻酵素，不含西藥與有害化學物質，脆弱頭皮與敏弱肌膚也能安心深層滋潤。</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
-            <div class="text-2xl mb-3">✨</div>
-            <h4 class="font-bold text-stone-900 text-base mb-2">專利黃金梳・經絡循環調理</h4>
-            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">高傳導純銅鍍金梳針與高回彈氣囊，深層點壓督脈與百會穴，疏通頭部與肩頸經絡，釋放日常緊繃壓力。</p>
-          </div>
-          <div class="p-6 rounded-2xl bg-white border border-stone-200 shadow-sm">
-            <div class="text-2xl mb-3">💆</div>
-            <h4 class="font-bold text-stone-900 text-base mb-2">高雄漢神巨蛋・實體旗艦會館</h4>
-            <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">位於高雄漢神巨蛋購物廣場正對面，營造靜謐溫馨的專屬美學沙龍，提供一對一專業諮詢與客製化養護。</p>
-          </div>
-        </div>
+        <div id="homePhilosophyCards" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- 精選主打推薦 (首頁精選 4 款，快速載入) -->
+    <!-- 精選主打推薦 (首頁精選，快速載入) -->
     <section class="py-14 bg-white border-t border-stone-200">
       <div class="max-w-7xl mx-auto px-4">
         <div class="flex items-center justify-between mb-8">
@@ -137,8 +102,8 @@
             <span class="text-xs font-bold text-amber-800 uppercase tracking-widest">Featured</span>
             <h3 class="text-2xl font-black text-stone-900 mt-0.5">明星主打代表商品</h3>
           </div>
-          <button onclick="navigateTo('products')" class="text-xs font-bold text-amber-800 hover:underline">
-            查看全系列 23 款 ➔
+          <button id="homeViewAllProductsBtn" onclick="navigateTo('products')" class="text-xs font-bold text-amber-800 hover:underline">
+            查看全系列商品 ➔
           </button>
         </div>
         <div id="homeFeaturedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
@@ -223,10 +188,12 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 space-y-6">
       <div class="flex gap-2 border-b border-stone-300 pb-2 overflow-x-auto">
-        <button id="tabBtn-products" onclick="switchAdminTab('products')" class="px-4 py-2 text-xs font-bold rounded-lg bg-amber-700 text-white">📦 產品管理</button>
-        <button id="tabBtn-services" onclick="switchAdminTab('services')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700">💆 課程管理</button>
-        <button id="tabBtn-tags" onclick="switchAdminTab('tags')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700">🏷️ 類別標籤維護</button>
-        <button id="tabBtn-banner" onclick="switchAdminTab('banner')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700">📢 首頁活動設定</button>
+        <button id="tabBtn-products" onclick="switchAdminTab('products')" class="px-4 py-2 text-xs font-bold rounded-lg bg-amber-700 text-white whitespace-nowrap">📦 產品管理</button>
+        <button id="tabBtn-services" onclick="switchAdminTab('services')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700 whitespace-nowrap">💆 課程管理</button>
+        <button id="tabBtn-tags" onclick="switchAdminTab('tags')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700 whitespace-nowrap">🏷️ 類別標籤維護</button>
+        <button id="tabBtn-home" onclick="switchAdminTab('home')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700 whitespace-nowrap">🏠 首頁形象設定</button>
+        <button id="tabBtn-banner" onclick="switchAdminTab('banner')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700 whitespace-nowrap">📢 首頁活動設定</button>
+        <button id="tabBtn-philosophy" onclick="switchAdminTab('philosophy')" class="px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700 whitespace-nowrap">💡 品牌理念設定</button>
       </div>
 
       <!-- 資料備份與還原 -->
@@ -323,6 +290,84 @@
             </div>
           </div>
           <button type="submit" class="px-5 py-2 bg-amber-700 text-white rounded-lg font-bold shadow">儲存活動設定</button>
+        </form>
+      </div>
+
+      <!-- 面板 5：首頁形象設定 -->
+      <div id="adminPanel-home" class="hidden bg-white rounded-2xl border border-stone-200 p-6 space-y-4">
+        <h3 class="font-bold text-stone-900 text-sm border-b border-stone-200 pb-3">首頁形象主視覺與文案設定（文字欄位支援 HTML 語法）</h3>
+        <form onsubmit="saveHomeConfig(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-bold mb-1">頂部小標籤（可留空）</label>
+            <input id="hc-badge" placeholder="🌿 蘊髮育膚・能量舒壓・天然植萃" class="w-full px-3 py-2 bg-stone-50 border rounded-lg">
+          </div>
+          <div>
+            <label class="block font-bold mb-1">首頁主標題（支援 HTML，如 &lt;span class=&quot;text-amber-700&quot;&gt;...&lt;/span&gt;）</label>
+            <input id="hc-title" class="w-full px-3 py-2 bg-stone-50 border rounded-lg font-mono">
+          </div>
+          <div>
+            <label class="block font-bold mb-1">首頁內文（支援 HTML，如 &lt;b&gt;、&lt;br&gt;）</label>
+            <textarea id="hc-desc" rows="3" class="w-full px-3 py-2 bg-stone-50 border rounded-lg"></textarea>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong>🖼️ 形象主圖（heroImage）</strong>
+                <label class="flex items-center gap-1.5 font-bold text-amber-900 cursor-pointer">
+                  <input type="checkbox" id="hc-heroEnabled" class="w-4 h-4 text-amber-700"> 啟用 (on)
+                </label>
+              </div>
+              <input id="hc-heroImage" placeholder="留空即不顯示，例如 ./img/hero.jpg" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+            </div>
+            <div class="p-4 bg-stone-50 rounded-xl border border-stone-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong>🌄 首頁背景（bgImage）</strong>
+                <label class="flex items-center gap-1.5 font-bold text-amber-900 cursor-pointer">
+                  <input type="checkbox" id="hc-bgEnabled" class="w-4 h-4 text-amber-700"> 啟用 (on)
+                </label>
+              </div>
+              <input id="hc-bgImage" placeholder="留空即使用預設漸層，例如 ./img/bg.jpg" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2 bg-amber-700 text-white rounded-lg font-bold shadow">儲存首頁設定</button>
+        </form>
+      </div>
+
+      <!-- 面板 6：品牌理念 Philosophy 設定 -->
+      <div id="adminPanel-philosophy" class="hidden bg-white rounded-2xl border border-stone-200 p-6 space-y-4">
+        <h3 class="font-bold text-stone-900 text-sm border-b border-stone-200 pb-3">底部 Philosophy 三欄設定（文字支援 HTML，圖片與 Google 地圖皆可留空）</h3>
+        <form onsubmit="savePhilosophyConfig(event)" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div><label class="block font-bold mb-1">區塊副標</label><input id="phi-subtitle" class="w-full px-2.5 py-1.5 bg-stone-50 border rounded"></div>
+            <div><label class="block font-bold mb-1">區塊主標</label><input id="phi-heading" class="w-full px-2.5 py-1.5 bg-stone-50 border rounded"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="p-4 bg-stone-50 rounded-xl space-y-2 border border-stone-200">
+              <strong>欄位 1（天然植萃）</strong>
+              <input id="phi0-icon" placeholder="圖示 Emoji (可留空)" class="w-full px-2.5 py-1.5 bg-white border rounded">
+              <input id="phi0-title" placeholder="標題 (支援 HTML)" class="w-full px-2.5 py-1.5 bg-white border rounded">
+              <textarea id="phi0-desc" rows="3" placeholder="內文 (支援 HTML)" class="w-full px-2.5 py-1.5 bg-white border rounded"></textarea>
+              <input id="phi0-img" placeholder="圖片路徑 (可留空，如 ./img/xxx.jpg)" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+              <input id="phi0-map" placeholder="Google 地圖嵌入網址 (可留空)" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+            </div>
+            <div class="p-4 bg-stone-50 rounded-xl space-y-2 border border-stone-200">
+              <strong>欄位 2（經絡調理）</strong>
+              <input id="phi1-icon" placeholder="圖示 Emoji (可留空)" class="w-full px-2.5 py-1.5 bg-white border rounded">
+              <input id="phi1-title" placeholder="標題 (支援 HTML)" class="w-full px-2.5 py-1.5 bg-white border rounded">
+              <textarea id="phi1-desc" rows="3" placeholder="內文 (支援 HTML)" class="w-full px-2.5 py-1.5 bg-white border rounded"></textarea>
+              <input id="phi1-img" placeholder="圖片路徑 (可留空，如 ./img/xxx.jpg)" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+              <input id="phi1-map" placeholder="Google 地圖嵌入網址 (可留空)" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+            </div>
+            <div class="p-4 bg-stone-50 rounded-xl space-y-2 border border-stone-200">
+              <strong>欄位 3（實體旗艦）</strong>
+              <input id="phi2-icon" placeholder="圖示 Emoji (可留空)" class="w-full px-2.5 py-1.5 bg-white border rounded">
+              <input id="phi2-title" placeholder="標題 (支援 HTML)" class="w-full px-2.5 py-1.5 bg-white border rounded">
+              <textarea id="phi2-desc" rows="3" placeholder="內文 (支援 HTML)" class="w-full px-2.5 py-1.5 bg-white border rounded"></textarea>
+              <input id="phi2-img" placeholder="圖片路徑 (可留空)" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+              <input id="phi2-map" placeholder="Google 地圖嵌入網址 (支援 Google Maps)" class="w-full px-2.5 py-1.5 bg-white border rounded font-mono">
+            </div>
+          </div>
+          <button type="submit" class="px-5 py-2 bg-amber-700 text-white rounded-lg font-bold shadow">儲存品牌理念設定</button>
         </form>
       </div>
     </div>
@@ -478,7 +523,45 @@
       card2: { title: '心生頭皮養護 ＆ 天使肌全品項於 7-11 賣貨便上線', tag: '官方商城特惠', desc: '無矽靈心生洗髮精、養髮液與天使肌七重保濕系列，全面提供超商取貨付款服務。', img: './S_洗髮精.jpg', btnText: '前往 7-11 賣貨便選購 ➔', btnLink: 'https://myship.7-11.com.tw/general/detail/GM2505047454173' }
     };
 
-    const SK_P = 'joy_p_v10', SK_S = 'joy_s_v10', SK_T = 'joy_t_v10', SK_B = 'joy_b_v10';
+    const DEFAULT_HOME = {
+      badge: '🌿 蘊髮育膚・能量舒壓・天然植萃',
+      title: '給自己的幸福，<span class="text-amber-700">很簡單。</span>',
+      desc: '美學是一場由內而外的身心對話。想享能量美學堅持「天然植萃、無藥性、環境友善」，結合專利黃金梳經絡調理，讓每一寸頭皮、肌膚與身心在溫馨專業的氛圍中獲得深層療癒。',
+      heroImage: '',
+      heroImageEnabled: 'on',
+      bgImage: '',
+      bgImageEnabled: 'on'
+    };
+
+    const DEFAULT_PHILOSOPHY = {
+      subtitle: 'Philosophy',
+      heading: '天然植萃・經絡調理・實體旗艦',
+      items: [
+        {
+          icon: '🌿',
+          title: '天然植萃・無藥性堅持',
+          desc: '嚴選草本植物萃取與專利微藻酵素，不含西藥與有害化學物質，脆弱頭皮與敏弱肌膚也能安心深層滋潤。',
+          img: '',
+          mapEmbedUrl: ''
+        },
+        {
+          icon: '✨',
+          title: '專利黃金梳・經絡循環調理',
+          desc: '高傳導純銅鍍金梳針與高回彈氣囊，深層點壓督脈與百會穴，疏通頭部與肩頸經絡，釋放日常緊繃壓力。',
+          img: '',
+          mapEmbedUrl: ''
+        },
+        {
+          icon: '💆',
+          title: '高雄漢神巨蛋・實體旗艦會館',
+          desc: '位於高雄漢神巨蛋購物廣場正對面，營造靜謐溫馨的專屬美學沙龍，提供一對一專業諮詢與客製化養護。',
+          img: '',
+          mapEmbedUrl: 'https://maps.google.com/maps?q=高雄市左營區博愛二路646號&t=&z=16&ie=UTF8&iwloc=&output=embed'
+        }
+      ]
+    };
+
+    const SK_P = 'joy_p_v10', SK_S = 'joy_s_v10', SK_T = 'joy_t_v10', SK_B = 'joy_b_v10', SK_H = 'joy_h_v10', SK_PHI = 'joy_phi_v10';
     function loadStorage(key, def) {
       try {
         const v = localStorage.getItem(key);
@@ -492,12 +575,39 @@
     let services = loadStorage(SK_S, DEFAULT_SERVICES);
     let categoryTags = loadStorage(SK_T, DEFAULT_TAGS);
     let bannerConfig = loadStorage(SK_B, DEFAULT_BANNER);
+    let homeConfig = loadStorage(SK_H, DEFAULT_HOME);
+    let philosophyConfig = loadStorage(SK_PHI, DEFAULT_PHILOSOPHY);
 
     function saveAll() {
       localStorage.setItem(SK_P, JSON.stringify(products));
       localStorage.setItem(SK_S, JSON.stringify(services));
       localStorage.setItem(SK_T, JSON.stringify(categoryTags));
       localStorage.setItem(SK_B, JSON.stringify(bannerConfig));
+      localStorage.setItem(SK_H, JSON.stringify(homeConfig));
+      localStorage.setItem(SK_PHI, JSON.stringify(philosophyConfig));
+    }
+
+    function stripHtml(str) {
+      return String(str || '').replace(/<[^>]*>/g, '').replace(/"/g, '&quot;').trim();
+    }
+
+    function isMediaEnabled(val, flag) {
+      if (!val || !String(val).trim()) return false;
+      if (flag === false || flag === 0) return false;
+      if (typeof flag === 'string') {
+        const f = flag.trim().toLowerCase();
+        if (f === 'off' || f === 'false' || f === '0' || f === 'no') return false;
+      }
+      return true;
+    }
+
+    function extractMapEmbedSrc(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      const iframeMatch = s.match(/src=["']([^"']+)["']/i);
+      if (iframeMatch && iframeMatch[1]) return iframeMatch[1];
+      if (/google\.com\/maps|maps\.google\.com/i.test(s)) return s;
+      return '';
     }
 
     // 自動非同步讀取 GitHub 根目錄上的 data.json
@@ -510,6 +620,8 @@
           if (d.services && Array.isArray(d.services)) services = d.services;
           if (d.categoryTags && Array.isArray(d.categoryTags)) categoryTags = d.categoryTags;
           if (d.bannerConfig) bannerConfig = d.bannerConfig;
+          if (d.homeConfig) homeConfig = { ...DEFAULT_HOME, ...d.homeConfig };
+          if (d.philosophyConfig) philosophyConfig = { ...DEFAULT_PHILOSOPHY, ...d.philosophyConfig };
           saveAll();
           renderCategoryTagBar();
           if (currentPage === 'home') renderHome();
@@ -531,23 +643,29 @@
         const el = $('page-' + p);
         if (el) el.classList.toggle('hidden', p !== page);
       });
+
+      // 類別查詢列：僅在 [公司產品] 與 [服務課程] 顯示，[形象首頁] 與後台隱藏
+      const tagBarSec = $('categoryTagBarSection');
+      if (tagBarSec) {
+        const showTagBar = (page === 'products' || page === 'services');
+        tagBarSec.classList.toggle('hidden', !showTagBar);
+      }
+
+      // 同步更新桌機版與行動版選單高亮狀態
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       const nb = $('nav-' + page);
       if (nb) nb.classList.add('active');
 
-      const adminBtn = $('adminToggleBtn');
-      if (adminBtn) {
-        if (page === 'admin') {
-          adminBtn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-700 text-white hover:bg-amber-800 transition shadow';
-          adminBtn.innerHTML = '✕ 離開後台';
-          renderAdmin();
-        } else {
-          adminBtn.className = 'w-8 h-8 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center transition opacity-40 hover:opacity-100';
-          adminBtn.innerHTML = '<span class="text-sm">⚙️</span>';
-          if (page === 'home') renderHome();
-          if (page === 'products') renderProducts();
-          if (page === 'services') renderServices();
-        }
+      document.querySelectorAll('.mob-nav-btn').forEach(b => b.classList.remove('active'));
+      const mb = $('mob-' + page);
+      if (mb) mb.classList.add('active');
+
+      if (page === 'admin') {
+        renderAdmin();
+      } else {
+        if (page === 'home') renderHome();
+        if (page === 'products') renderProducts();
+        if (page === 'services') renderServices();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -596,7 +714,7 @@
         <div class="space-y-2">
           <!-- 主圖視窗 (維持留白不裁切) -->
           <div class="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/10] bg-[#FAF9F6] border border-stone-200 flex items-center justify-center p-3 select-none">
-            <img id="modalMainImg" src="${imgs[0]}" alt="${altTitle}" class="max-h-full max-w-full object-contain transition duration-200" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80';">
+            <img id="modalMainImg" src="${imgs[0]}" alt="${stripHtml(altTitle)}" class="max-h-full max-w-full object-contain transition duration-200" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80';">
             
             ${imgs.length > 1 ? `
               <!-- 上一張按鈕 -->
@@ -654,6 +772,47 @@
     }
 
     function renderHome() {
+      // 1. 渲染首頁 Hero 品牌形象 (支援 HTML、形象主圖與首頁背景開關)
+      const heroSec = $('homeHeroSection');
+      if (heroSec) {
+        const hc = { ...DEFAULT_HOME, ...(homeConfig || {}) };
+        const showBg = isMediaEnabled(hc.bgImage, hc.bgImageEnabled);
+        const showHeroImg = isMediaEnabled(hc.heroImage, hc.heroImageEnabled);
+        if (showBg) {
+          heroSec.style.backgroundImage = `url("${hc.bgImage.trim().replace(/"/g, '\\"')}")`;
+          heroSec.style.backgroundSize = 'cover';
+          heroSec.style.backgroundPosition = 'center';
+        } else {
+          heroSec.style.backgroundImage = '';
+        }
+        heroSec.innerHTML = `
+          ${showBg ? `<div class="absolute inset-0 bg-[#FCFBFA]/80 backdrop-blur-[1px]"></div>` : ''}
+          <div class="relative z-10 max-w-4xl mx-auto">
+            ${hc.badge ? `<span class="inline-block px-4 py-1.5 bg-amber-100 text-amber-900 text-xs font-bold rounded-full mb-6 border border-amber-300">${hc.badge}</span>` : ''}
+            <h2 class="text-4xl sm:text-6xl font-black text-stone-900 tracking-tight leading-tight mb-6">
+              ${hc.title || ''}
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+              ${hc.desc || ''}
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="navigateTo('products')" class="px-6 py-3 bg-stone-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-stone-800 transition">
+                探索 4 大產品系列 (${products.length}款) ➔
+              </button>
+              <button onclick="navigateTo('services')" class="px-6 py-3 bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-amber-800 transition">
+                預約 ${services.length} 大沙龍深層課程 📅
+              </button>
+            </div>
+            ${showHeroImg ? `
+              <div class="mt-10 max-w-3xl mx-auto rounded-2xl overflow-hidden bg-white/85 border border-stone-200/80 shadow-lg p-2">
+                <img src="${hc.heroImage.trim()}" alt="${stripHtml(hc.title)}" class="w-full max-h-[420px] object-contain rounded-xl mx-auto" onerror="this.parentElement.style.display='none';">
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      // 2. 渲染熱門活動與最新消息
       const act = $('homeActivityCards');
       const b1 = bannerConfig.card1 || DEFAULT_BANNER.card1;
       const b2 = bannerConfig.card2 || DEFAULT_BANNER.card2;
@@ -661,7 +820,7 @@
         <div class="rounded-2xl bg-amber-50/70 border border-amber-200 overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-md transition">
           ${b1.img ? `
             <div class="w-full h-52 bg-[#FAF9F6] flex items-center justify-center p-3 overflow-hidden border-b border-amber-200/60">
-              <img src="${b1.img}" alt="${b1.title}" class="max-h-full max-w-full object-contain transition group-hover:scale-105" onerror="this.parentElement.style.display='none';">
+              <img src="${b1.img}" alt="${stripHtml(b1.title)}" class="max-h-full max-w-full object-contain transition group-hover:scale-105" onerror="this.parentElement.style.display='none';">
             </div>
           ` : ''}
           <div class="p-6 flex-1 flex flex-col justify-between">
@@ -676,7 +835,7 @@
         <div class="rounded-2xl bg-stone-100 border border-stone-200 overflow-hidden flex flex-col justify-between group shadow-sm hover:shadow-md transition">
           ${b2.img ? `
             <div class="w-full h-52 bg-[#FAF9F6] flex items-center justify-center p-3 overflow-hidden border-b border-stone-200">
-              <img src="${b2.img}" alt="${b2.title}" class="max-h-full max-w-full object-contain transition group-hover:scale-105" onerror="this.parentElement.style.display='none';">
+              <img src="${b2.img}" alt="${stripHtml(b2.title)}" class="max-h-full max-w-full object-contain transition group-hover:scale-105" onerror="this.parentElement.style.display='none';">
             </div>
           ` : ''}
           <div class="p-6 flex-1 flex flex-col justify-between">
@@ -690,21 +849,60 @@
         </div>
       `;
 
+      // 3. 渲染底部 Philosophy 三欄 (支援圖片、Google 地圖嵌入與 HTML 語法)
+      const phi = { ...DEFAULT_PHILOSOPHY, ...(philosophyConfig || {}) };
+      const phiItems = (Array.isArray(phi.items) && phi.items.length > 0) ? phi.items : DEFAULT_PHILOSOPHY.items;
+      if ($('philosophySubtitle')) $('philosophySubtitle').innerHTML = phi.subtitle || 'Philosophy';
+      if ($('philosophyHeading')) $('philosophyHeading').innerHTML = phi.heading || '天然植萃・經絡調理・實體旗艦';
+      const phiGrid = $('homePhilosophyCards');
+      if (phiGrid) {
+        phiGrid.innerHTML = phiItems.map(item => {
+          const mapSrc = extractMapEmbedSrc(item.mapEmbedUrl) || extractMapEmbedSrc(item.img);
+          const imgPath = (!mapSrc && item.img && String(item.img).trim()) ? String(item.img).trim() : '';
+          let mediaHtml = '';
+          if (mapSrc) {
+            mediaHtml = `
+              <div class="w-full h-48 bg-stone-100 border-b border-stone-200 overflow-hidden">
+                <iframe src="${mapSrc}" title="${stripHtml(item.title)}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              </div>
+            `;
+          } else if (imgPath) {
+            mediaHtml = `
+              <div class="w-full h-48 bg-[#FAF9F6] flex items-center justify-center p-3 overflow-hidden border-b border-stone-200">
+                <img src="${imgPath}" alt="${stripHtml(item.title)}" class="max-h-full max-w-full object-contain transition group-hover:scale-105" onerror="this.parentElement.style.display='none';">
+              </div>
+            `;
+          }
+          return `
+            <div class="rounded-2xl bg-white border border-stone-200 shadow-sm overflow-hidden flex flex-col group hover:shadow-md transition">
+              ${mediaHtml}
+              <div class="p-6 flex-1">
+                ${item.icon ? `<div class="text-2xl mb-3">${item.icon}</div>` : ''}
+                <h4 class="font-bold text-stone-900 text-base mb-2">${item.title || ''}</h4>
+                <p class="text-stone-600 text-xs sm:text-sm leading-relaxed">${item.desc || ''}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 4. 渲染精選主打商品
+      const viewAllBtn = $('homeViewAllProductsBtn');
+      if (viewAllBtn) viewAllBtn.textContent = `查看全系列 ${products.length} 款 ➔`;
+
       const grid = $('homeFeaturedGrid');
       let list = products.filter(p => p.featured);
-      if (currentTag !== 'all') list = list.filter(p => p.categoryTag === currentTag);
       if (list.length === 0) list = products.slice(0, 4);
 
       grid.innerHTML = list.map(p => `
         <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between group">
           <div onclick="openProductDetail('${p.id}')" class="cursor-pointer">
             <div class="relative aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden">
-              <img src="${(p.images&&p.images[0])||'./Logo_big_pink.jpg'}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80';">
+              <img src="${(p.images&&p.images[0])||'./Logo_big_pink.jpg'}" alt="${stripHtml(p.name)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80';">
               <div class="absolute top-2 left-2 flex flex-col gap-1">
                 ${p.badge ? `<span class="badge-gold text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${p.badge}</span>` : ''}
                 <span class="bg-amber-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${p.categoryTag}</span>
               </div>
-              ${(p.images && p.images.length > 1) ? `<div class="absolute bottom-2 right-2 bg-stone-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm">📷 ${p.images.length}張圖</div>` : ''}
             </div>
             <div class="p-4">
               <div class="text-[11px] text-amber-800 font-semibold mb-1">${getSeriesName(p.series)} · ${p.spec||''}</div>
@@ -753,12 +951,11 @@
         <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between group">
           <div onclick="openProductDetail('${p.id}')" class="cursor-pointer">
             <div class="relative aspect-square bg-[#FAF9F6] p-3 flex items-center justify-center overflow-hidden">
-              <img src="${(p.images&&p.images[0])||'./Logo_big_pink.jpg'}" alt="${p.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80';">
+              <img src="${(p.images&&p.images[0])||'./Logo_big_pink.jpg'}" alt="${stripHtml(p.name)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80';">
               <div class="absolute top-2 left-2 flex flex-col gap-1">
                 ${p.badge ? `<span class="badge-gold text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${p.badge}</span>` : ''}
                 <span class="bg-stone-900/85 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${p.categoryTag}</span>
               </div>
-              ${(p.images && p.images.length > 1) ? `<div class="absolute bottom-2 right-2 bg-stone-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm">📷 ${p.images.length}張圖</div>` : ''}
             </div>
             <div class="p-4">
               <div class="text-[11px] text-amber-800 font-semibold mb-1">${getSeriesName(p.series)} · ${p.spec||''}</div>
@@ -802,13 +999,12 @@
         <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col justify-between group">
           <div onclick="openServiceDetail('${s.id}')" class="cursor-pointer">
             <div class="relative aspect-video bg-[#FAF9F6] p-2 flex items-center justify-center overflow-hidden">
-              <img src="${sImgs[0]}" alt="${s.name}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80';">
+              <img src="${sImgs[0]}" alt="${stripHtml(s.name)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80';">
               <div class="absolute top-2 left-2 flex gap-1">
                 ${s.badge ? `<span class="badge-gold text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${s.badge}</span>` : ''}
                 <span class="bg-stone-900/85 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full shadow">${s.categoryTag}</span>
               </div>
               <div class="absolute bottom-2 right-2 bg-stone-900/85 text-amber-200 text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm shadow border border-stone-700">🏷️ ${pd}</div>
-              ${sImgs.length > 1 ? `<div class="absolute top-2 right-2 bg-stone-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded backdrop-blur-sm">📷 ${sImgs.length}張圖</div>` : ''}
             </div>
             <div class="p-5">
               <div class="flex items-center justify-between gap-2 mb-1.5">
@@ -905,14 +1101,15 @@
       $('detailModal').classList.add('hidden');
     }
 function switchAdminTab(t) {
-      ['products','services','tags','banner'].forEach(tab => {
+      ['products','services','tags','home','banner','philosophy'].forEach(tab => {
         const btn = $('tabBtn-' + tab);
         const p = $('adminPanel-' + tab);
+        if (!btn || !p) return;
         if (tab === t) {
-          btn.className = 'px-4 py-2 text-xs font-bold rounded-lg bg-amber-700 text-white';
+          btn.className = 'px-4 py-2 text-xs font-bold rounded-lg bg-amber-700 text-white whitespace-nowrap';
           p.classList.remove('hidden');
         } else {
-          btn.className = 'px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700';
+          btn.className = 'px-4 py-2 text-xs font-bold rounded-lg bg-white text-stone-700 whitespace-nowrap';
           p.classList.add('hidden');
         }
       });
@@ -923,7 +1120,9 @@ function switchAdminTab(t) {
       renderAdminProducts();
       renderAdminServices();
       renderAdminTags();
+      loadHomeInputs();
       loadBannerInputs();
+      loadPhilosophyInputs();
     }
 
     function renderAdminProducts() {
@@ -1043,6 +1242,66 @@ function switchAdminTab(t) {
       };
       saveAll();
       alert('活動設定儲存成功！');
+      if (currentPage === 'home') renderHome();
+    }
+
+    function loadHomeInputs() {
+      const hc = { ...DEFAULT_HOME, ...(homeConfig || {}) };
+      if ($('hc-badge')) $('hc-badge').value = hc.badge || '';
+      if ($('hc-title')) $('hc-title').value = hc.title || '';
+      if ($('hc-desc')) $('hc-desc').value = hc.desc || '';
+      if ($('hc-heroImage')) $('hc-heroImage').value = hc.heroImage || '';
+      if ($('hc-heroEnabled')) $('hc-heroEnabled').checked = isMediaEnabled('x', hc.heroImageEnabled);
+      if ($('hc-bgImage')) $('hc-bgImage').value = hc.bgImage || '';
+      if ($('hc-bgEnabled')) $('hc-bgEnabled').checked = isMediaEnabled('x', hc.bgImageEnabled);
+    }
+
+    function saveHomeConfig(e) {
+      e.preventDefault();
+      homeConfig = {
+        badge: $('hc-badge').value,
+        title: $('hc-title').value,
+        desc: $('hc-desc').value,
+        heroImage: $('hc-heroImage').value.trim(),
+        heroImageEnabled: $('hc-heroEnabled').checked ? 'on' : 'off',
+        bgImage: $('hc-bgImage').value.trim(),
+        bgImageEnabled: $('hc-bgEnabled').checked ? 'on' : 'off'
+      };
+      saveAll();
+      alert('首頁形象設定儲存成功！請記得匯出 data.json 更新至 GitHub。');
+      if (currentPage === 'home') renderHome();
+    }
+
+    function loadPhilosophyInputs() {
+      const phi = { ...DEFAULT_PHILOSOPHY, ...(philosophyConfig || {}) };
+      const items = (Array.isArray(phi.items) && phi.items.length >= 3) ? phi.items : DEFAULT_PHILOSOPHY.items;
+      if ($('phi-subtitle')) $('phi-subtitle').value = phi.subtitle || '';
+      if ($('phi-heading')) $('phi-heading').value = phi.heading || '';
+      [0, 1, 2].forEach(i => {
+        const it = items[i] || {};
+        if ($(`phi${i}-icon`)) $(`phi${i}-icon`).value = it.icon || '';
+        if ($(`phi${i}-title`)) $(`phi${i}-title`).value = it.title || '';
+        if ($(`phi${i}-desc`)) $(`phi${i}-desc`).value = it.desc || '';
+        if ($(`phi${i}-img`)) $(`phi${i}-img`).value = it.img || '';
+        if ($(`phi${i}-map`)) $(`phi${i}-map`).value = it.mapEmbedUrl || '';
+      });
+    }
+
+    function savePhilosophyConfig(e) {
+      e.preventDefault();
+      philosophyConfig = {
+        subtitle: $('phi-subtitle').value,
+        heading: $('phi-heading').value,
+        items: [0, 1, 2].map(i => ({
+          icon: $(`phi${i}-icon`).value.trim(),
+          title: $(`phi${i}-title`).value,
+          desc: $(`phi${i}-desc`).value,
+          img: $(`phi${i}-img`).value.trim(),
+          mapEmbedUrl: $(`phi${i}-map`).value.trim()
+        }))
+      };
+      saveAll();
+      alert('品牌理念設定儲存成功！請記得匯出 data.json 更新至 GitHub。');
       if (currentPage === 'home') renderHome();
     }
 
@@ -1192,7 +1451,7 @@ function switchAdminTab(t) {
     }
 
     function exportAllData() {
-      const b = new Blob([JSON.stringify({ products, services, categoryTags, bannerConfig }, null, 2)], { type: 'application/json' });
+      const b = new Blob([JSON.stringify({ products, services, categoryTags, bannerConfig, homeConfig, philosophyConfig }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(b);
       a.download = 'data.json'; // 讓後台匯出時直接命名為 data.json
@@ -1211,6 +1470,8 @@ function switchAdminTab(t) {
             if (d.services) services = d.services;
             if (d.categoryTags) categoryTags = d.categoryTags;
             if (d.bannerConfig) bannerConfig = d.bannerConfig;
+            if (d.homeConfig) homeConfig = { ...DEFAULT_HOME, ...d.homeConfig };
+            if (d.philosophyConfig) philosophyConfig = { ...DEFAULT_PHILOSOPHY, ...d.philosophyConfig };
             saveAll();
             renderCategoryTagBar();
             renderAdmin();
@@ -1227,6 +1488,8 @@ function switchAdminTab(t) {
         services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
         categoryTags = [...DEFAULT_TAGS];
         bannerConfig = JSON.parse(JSON.stringify(DEFAULT_BANNER));
+        homeConfig = JSON.parse(JSON.stringify(DEFAULT_HOME));
+        philosophyConfig = JSON.parse(JSON.stringify(DEFAULT_PHILOSOPHY));
         saveAll();
         renderCategoryTagBar();
         renderAdmin();
