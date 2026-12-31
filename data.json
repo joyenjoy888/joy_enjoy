@@ -536,7 +536,7 @@
   },
   "homeConfig": {
     "badge": "🌿 蘊髮育膚・能量舒壓・天然植萃",
-    "title": "給自己的幸福，<span class=\"text-amber-700\">很簡單。</span>",
+    "title": "給自己的幸福，<br class=\"sm:hidden\"><span class=\"text-amber-700 whitespace-nowrap\">很簡單。</span>",
     "desc": "美學是一場由內而外的身心對話。想享能量美學堅持「天然植萃、無藥性、環境友善」，結合專利黃金梳經絡調理，讓每一寸頭皮、肌膚與身心在溫馨專業的氛圍中獲得深層療癒。",
     "heroImage": "",
     "heroImageEnabled": "on",

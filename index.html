@@ -16,20 +16,20 @@
 <body class="antialiased selection:bg-amber-200">
 
   <!-- 頂部資訊列 -->
-  <div class="bg-stone-900 text-amber-200 text-xs py-2 px-4 text-center font-medium">
-    🌿 想享能量美學 ｜ 蘊髮育膚・能量舒壓・天然植萃 ｜ 門市：高雄市左營區博愛二路646號 (漢神巨蛋正對面)
+  <div class="bg-stone-900 text-amber-200 text-[11px] sm:text-xs py-2 px-3 sm:px-4 text-center font-medium leading-relaxed">
+    <span class="inline-block">🌿 想享能量美學 ｜ 蘊髮育膚・能量舒壓・天然植萃</span><span class="hidden md:inline mx-1.5">｜</span><br class="md:hidden"><span class="inline-block">門市：高雄市左營區博愛二路646號 (漢神巨蛋正對面)</span>
   </div>
 
   <!-- 頂部導覽列 -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 h-20 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer min-w-0" onclick="navigateTo('home')">
         <div class="w-11 h-11 rounded-2xl overflow-hidden bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center font-black text-xl shadow flex-shrink-0">
           <img src="./Logo_big_pink.jpg" alt="Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='./Logo.jpg'; this.onerror=()=>this.src='./Logo.png'; this.onerror=()=>this.parentElement.innerHTML='<span class=\'text-white font-bold\'>享</span>';">
         </div>
-        <div>
+        <div class="min-w-0">
           <span class="text-[10px] tracking-widest text-amber-800 font-bold block uppercase">Joy &amp; Enjoy</span>
-          <h1 class="text-xl font-black text-stone-900 leading-tight">想享能量美學</h1>
+          <h1 class="text-lg sm:text-xl font-black text-stone-900 leading-tight whitespace-nowrap">想享能量美學</h1>
         </div>
       </div>
 
@@ -39,11 +39,11 @@
         <button id="nav-services" onclick="navigateTo('services')" class="nav-btn py-2">3. 服務課程 (沙龍預約)</button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl bg-amber-700 text-white hover:bg-amber-800 transition shadow whitespace-nowrap">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="px-3 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs leading-tight font-bold rounded-xl bg-amber-700 text-white hover:bg-amber-800 transition shadow whitespace-nowrap text-center">
           🛒 7-11 賣場
         </a>
-        <a href="https://joyenjoy.simplybook.asia/" target="_blank" class="px-3 sm:px-3.5 py-2 text-xs font-bold rounded-xl bg-stone-900 text-amber-200 hover:bg-stone-800 transition shadow whitespace-nowrap">
+        <a href="https://joyenjoy.simplybook.asia/" target="_blank" class="px-3 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs leading-tight font-bold rounded-xl bg-stone-900 text-amber-200 hover:bg-stone-800 transition shadow whitespace-nowrap text-center">
           📅 線上預約
         </a>
       </div>
@@ -68,7 +68,7 @@
   <!-- 1. 形象首頁 / 熱門活動 -->
   <main id="page-home" class="min-h-screen">
     <!-- Hero 品牌形象 (由 data.json homeConfig 動態渲染) -->
-    <section id="homeHeroSection" class="relative py-16 sm:py-24 bg-gradient-to-b from-amber-50/80 via-stone-50 to-[#FCFBFA] text-center px-4 border-b border-stone-200/60 overflow-hidden"></section>
+    <section id="homeHeroSection" class="relative py-12 sm:py-24 bg-gradient-to-b from-amber-50/80 via-stone-50 to-[#FCFBFA] text-center px-4 border-b border-stone-200/60 overflow-hidden"></section>
 
     <!-- 熱門活動圖文專區 (保留彈性圖文空間) -->
     <section class="py-12 bg-white border-b border-stone-200">
@@ -102,7 +102,7 @@
             <span class="text-xs font-bold text-amber-800 uppercase tracking-widest">Featured</span>
             <h3 class="text-2xl font-black text-stone-900 mt-0.5">明星主打代表商品</h3>
           </div>
-          <button id="homeViewAllProductsBtn" onclick="navigateTo('products')" class="text-xs font-bold text-amber-800 hover:underline">
+          <button id="homeViewAllProductsBtn" onclick="navigateTo('products')" class="text-xs font-bold text-amber-800 hover:underline whitespace-nowrap flex-shrink-0">
             查看全系列商品 ➔
           </button>
         </div>
@@ -126,8 +126,8 @@
         <p class="text-stone-500 text-xs sm:text-sm mt-1">分為心生護髮、心宇蘊膚、天使肌、筋膜梳理四大系列。純圖文展示，點擊卡片檢視成分與使用方式。</p>
       </div>
       <div class="flex gap-2">
-        <input type="text" id="prodSearchInput" placeholder="搜尋品名、成分..." class="px-3.5 py-2 bg-white border border-stone-300 rounded-xl text-xs w-56 focus:outline-none focus:border-amber-700 shadow-sm">
-        <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs rounded-xl shadow-sm flex items-center">
+        <input type="text" id="prodSearchInput" placeholder="搜尋品名、成分..." class="px-3.5 py-2 bg-white border border-stone-300 rounded-xl text-xs flex-1 sm:flex-initial sm:w-56 min-w-0 focus:outline-none focus:border-amber-700 shadow-sm">
+        <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="px-4 py-2 bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs rounded-xl shadow-sm flex items-center whitespace-nowrap flex-shrink-0">
           🛒 7-11 賣場
         </a>
       </div>
@@ -135,7 +135,7 @@
 
     <div id="productSeriesTabs" class="flex gap-2 overflow-x-auto pb-3 mb-6"></div>
 
-    <div class="flex items-center justify-between text-xs text-stone-500 mb-6 bg-stone-100 p-3 rounded-xl border border-stone-200">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-stone-500 mb-6 bg-stone-100 p-3 rounded-xl border border-stone-200">
       <span id="productCountLabel">載入中...</span>
       <span>💡 點擊商品卡片可檢視詳細成分與保養秘訣</span>
     </div>
@@ -162,7 +162,7 @@
       </a>
     </div>
 
-    <div class="flex items-center justify-between text-xs text-stone-500 mb-6 bg-stone-100 p-3 rounded-xl border border-stone-200">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs text-stone-500 mb-6 bg-stone-100 p-3 rounded-xl border border-stone-200">
       <span id="serviceCountLabel">共有 9 大沙龍護理課程</span>
       <span>門市：高雄漢神巨蛋購物廣場正對面 (預約制)</span>
     </div>
@@ -377,8 +377,10 @@
   <footer class="py-10 bg-stone-950 text-stone-400 text-xs border-t border-stone-800">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
-        <h4 class="text-white font-bold text-sm flex items-center gap-1.5">想享能量美學工作坊 Joy &amp; Enjoy <button onclick="toggleAdmin()" title="後台管理" class="opacity-20 hover:opacity-80 transition text-stone-400 hover:text-stone-200 text-xs ml-1">⚙️</button></h4>
-        <p class="mt-1 text-stone-500">高雄市左營區博愛二路646號 (漢神巨蛋正對面) ｜ 週一至週六 11:00-19:30 (週日公休)</p>
+        <h4 class="text-white font-bold text-sm flex items-center justify-center sm:justify-start gap-1.5">想享能量美學工作坊 Joy &amp; Enjoy <button onclick="toggleAdmin()" title="後台管理" class="opacity-20 hover:opacity-80 transition text-stone-400 hover:text-stone-200 text-xs ml-1">⚙️</button></h4>
+        <p class="mt-1 text-stone-500 leading-relaxed">
+          <span class="inline-block">高雄市左營區博愛二路646號 (漢神巨蛋正對面)</span><span class="hidden sm:inline mx-1.5">｜</span><br class="sm:hidden"><span class="inline-block">週一至週六 11:00-19:30 (週日公休)</span>
+        </p>
       </div>
       <div class="flex gap-4 text-stone-300">
         <a href="https://myship.7-11.com.tw/general/detail/GM2505047454173" target="_blank" class="hover:text-amber-400">7-11 賣貨便</a>
@@ -525,7 +527,7 @@
 
     const DEFAULT_HOME = {
       badge: '🌿 蘊髮育膚・能量舒壓・天然植萃',
-      title: '給自己的幸福，<span class="text-amber-700">很簡單。</span>',
+      title: '給自己的幸福，<br class="sm:hidden"><span class="text-amber-700 whitespace-nowrap">很簡單。</span>',
       desc: '美學是一場由內而外的身心對話。想享能量美學堅持「天然植萃、無藥性、環境友善」，結合專利黃金梳經絡調理，讓每一寸頭皮、肌膚與身心在溫馨專業的氛圍中獲得深層療癒。',
       heroImage: '',
       heroImageEnabled: 'on',
@@ -789,17 +791,17 @@
           ${showBg ? `<div class="absolute inset-0 bg-[#FCFBFA]/80 backdrop-blur-[1px]"></div>` : ''}
           <div class="relative z-10 max-w-4xl mx-auto">
             ${hc.badge ? `<span class="inline-block px-4 py-1.5 bg-amber-100 text-amber-900 text-xs font-bold rounded-full mb-6 border border-amber-300">${hc.badge}</span>` : ''}
-            <h2 class="text-4xl sm:text-6xl font-black text-stone-900 tracking-tight leading-tight mb-6">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-stone-900 tracking-tight leading-tight mb-6">
               ${hc.title || ''}
             </h2>
-            <p class="text-stone-600 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+            <p class="text-stone-600 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10">
               ${hc.desc || ''}
             </p>
-            <div class="flex flex-wrap justify-center gap-3">
-              <button onclick="navigateTo('products')" class="px-6 py-3 bg-stone-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-stone-800 transition">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button onclick="navigateTo('products')" class="w-full max-w-[260px] sm:w-auto sm:max-w-none px-6 py-3 bg-stone-900 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-stone-800 transition">
                 探索 4 大產品系列 (${products.length}款) ➔
               </button>
-              <button onclick="navigateTo('services')" class="px-6 py-3 bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-amber-800 transition">
+              <button onclick="navigateTo('services')" class="w-full max-w-[260px] sm:w-auto sm:max-w-none px-6 py-3 bg-amber-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow hover:bg-amber-800 transition">
                 預約 ${services.length} 大沙龍深層課程 📅
               </button>
             </div>
